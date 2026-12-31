@@ -1,0 +1,104 @@
+/* SI-ABDES Ularan — Stylesheet Kustom & Format Matriks Resmi F4 */
+
+body {
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  background-color: #f1f5f9;
+  color: #1e293b;
+}
+
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: #f1f5f9; }
+::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 9999px; }
+::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+
+@keyframes softPulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.65; transform: scale(1.08); }
+}
+.animate-soft-pulse { animation: softPulse 2s ease-in-out infinite; }
+
+#qr-reader { border: none !important; }
+#qr-reader video { border-radius: 0.75rem; width: 100% !important; object-fit: cover; }
+
+/* ================= F4 OFFICIAL MATRIX PREVIEW ================= */
+.f4-paper {
+  font-family: Arial, Helvetica, sans-serif;
+  background: #ffffff;
+  color: #0f172a;
+  width: 100%;
+  min-width: 1120px;
+  padding: 20px 24px;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  box-shadow: 0 10px 25px -5px rgba(15, 23, 42, 0.08), 0 8px 10px -6px rgba(15, 23, 42, 0.04);
+}
+.f4-kop-line {
+  border-bottom: 3px solid #000000;
+  padding-bottom: 8px;
+  margin-bottom: 2px;
+}
+.f4-kop-line-thin {
+  border-bottom: 1px solid #000000;
+  margin-bottom: 12px;
+}
+.f4-matrix {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 9.5px;
+  line-height: 1.2;
+}
+.f4-matrix th,
+.f4-matrix td {
+  border: 1px solid #64748b;
+  padding: 3px 2px;
+  text-align: center;
+  vertical-align: middle;
+}
+.f4-matrix thead th {
+  background-color: #1e293b;
+  color: #ffffff;
+  font-weight: 700;
+  font-size: 8.5px;
+}
+.f4-matrix thead th.col-weekend {
+  background-color: #334155;
+  color: #fde68a;
+}
+.f4-matrix thead th.col-holiday {
+  background-color: #991b1b;
+  color: #ffffff;
+}
+.f4-matrix tbody td.text-left-cell {
+  text-align: left;
+  padding: 3px 5px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 170px;
+}
+.f4-matrix tbody td.status-cell {
+  cursor: pointer;
+  font-weight: 700;
+  transition: filter 0.12s;
+  min-width: 19px;
+  user-select: none;
+}
+.f4-matrix tbody td.status-cell:hover {
+  filter: brightness(0.92);
+  outline: 1.5px solid #0f172a;
+  outline-offset: -1.5px;
+}
+.st-H { background-color: #dcfce7; color: #166534; }
+.st-T { background-color: #fef3c7; color: #92400e; }
+.st-I { background-color: #dbeafe; color: #1e40af; }
+.st-S { background-color: #f3e8ff; color: #6b21a8; }
+.st-A { background-color: #fee2e2; color: #991b1b; }
+.st-D { background-color: #ccfbf1; color: #115e59; }
+.st-L { background-color: #e2e8f0; color: #64748b; }
+.st-empty { background-color: #ffffff; color: #cbd5e1; font-weight: 400; }
+.f4-matrix tfoot td {
+  background-color: #f1f5f9;
+  font-weight: 700;
+  color: #0f172a;
+  padding: 4px 3px;
+}

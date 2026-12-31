@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SI-ABDES Ularan — Sistem Absensi Barcode Pegawai Desa</title>
+
+  <!-- Tailwind CSS CDN & Konfigurasi Tema -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="js/tailwind-config.js"></script>
+
+  <!-- Google Font: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Stylesheet Kustom -->
+  <link rel="stylesheet" href="css/styles.css" />
+
+  <!-- Library Eksternal (CDN) -->
+  <script src="https://cdn.jsdelivr.net/npm/jsbarcode@3.12.3/dist/JsBarcode.all.min.js" defer></script>
+  <script src="https://unpkg.com/html5-qrcode" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/exceljs/4.4.0/exceljs.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/jspdf-autotable@3.8.4/dist/jspdf.plugin.autotable.min.js" defer></script>
+
+  <!-- Modul Aplikasi: Konfigurasi, State & Utilitas -->
+  <script src="js/config.js" defer></script>
+  <script src="js/state.js" defer></script>
+  <script src="js/utils.js" defer></script>
+
+  <!-- Modul Tampilan (Sub-Bagian HTML per Tab & Modal) -->
+  <script src="js/views/tab-scan.js" defer></script>
+  <script src="js/views/tab-rekap.js" defer></script>
+  <script src="js/views/tab-pegawai.js" defer></script>
+  <script src="js/views/tab-pengaturan.js" defer></script>
+  <script src="js/views/modals.js" defer></script>
+
+  <!-- Modul Logika & Fitur -->
+  <script src="js/matrix.js" defer></script>
+  <script src="js/exports.js" defer></script>
+  <script src="js/ui.js" defer></script>
+  <script src="js/scanner.js" defer></script>
+  <script src="js/rekap.js" defer></script>
+  <script src="js/pegawai.js" defer></script>
+  <script src="js/settings.js" defer></script>
+
+  <!-- Bootstrap Utama -->
+  <script src="js/app.js" defer></script>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- ================= APP SHELL ================= -->
+  <div id="app-shell" class="flex-1 flex flex-col">
+
+    <!-- HEADER RESMI -->
+    <header class="bg-slatepemda-800 text-white shadow-lg border-b-4 border-pemda-600 sticky top-0 z-30">
+      <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8">
+        <div class="flex flex-col md:flex-row md:items-center md:justify-between py-3 gap-2">
+          <!-- Brand & Emblem -->
+          <div class="flex items-center gap-3 min-w-0">
+            <div id="header-logo-wrap" class="w-12 h-12 sm:w-14 sm:h-14 rounded-xl bg-white/10 border border-white/20 flex items-center justify-center shrink-0 overflow-hidden shadow-inner">
+              <!-- Default SVG Emblem -->
+            </div>
+            <div class="min-w-0">
+              <div class="flex items-center gap-2 flex-wrap">
+                <h1 class="text-lg sm:text-xl font-extrabold tracking-tight leading-tight">SI-ABDES Ularan</h1>
+                <span class="hidden sm:inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-semibold bg-pemda-600 text-white shadow-sm">
+                  WITA (Bali)
+                </span>
+              </div>
+              <p id="header-subtitle" class="text-xs sm:text-sm text-slate-300 truncate">
+                PEMERINTAH DESA ULARAN • KECAMATAN SERIRIT, BULELENG
+              </p>
+            </div>
+          </div>
+
+          <!-- Real-Time Digital Clock WITA & Admin Status -->
+          <div class="flex items-center justify-between md:justify-end gap-3 border-t border-white/15 md:border-t-0 pt-2 md:pt-0">
+            <div class="text-left md:text-right">
+              <div id="live-clock-time" class="text-xl sm:text-2xl font-extrabold tracking-wider tabular-nums leading-none text-emerald-300">
+                --:--:-- WITA
+              </div>
+              <div id="live-clock-date" class="text-[11px] sm:text-xs text-slate-300 mt-0.5">
+                Memuat tanggal...
+              </div>
+            </div>
+            <button id="btn-admin-badge" type="button"
+              class="px-3 py-1.5 rounded-lg text-xs font-semibold border transition flex items-center gap-1.5 shrink-0 bg-white/10 border-white/25 hover:bg-white/20">
+              <span id="admin-lock-icon">🔒</span>
+              <span id="admin-lock-text">Admin</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- NAVIGASI 4 TAB -->
+        <nav class="flex overflow-x-auto gap-1 pb-0 -mb-px" aria-label="Navigasi Utama">
+          <button data-tab="scan" class="nav-tab px-3.5 sm:px-5 py-2.5 text-xs sm:text-sm font-semibold rounded-t-xl whitespace-nowrap transition flex items-center gap-2 border-b-2">
+            <span>📷</span><span>Scan Absensi</span>
+          </button>
+          <button data-tab="rekap" class="nav-tab px-3.5 sm:px-5 py-2.5 text-xs sm:text-sm font-semibold rounded-t-xl whitespace-nowrap transition flex items-center gap-2 border-b-2">
+            <span>📊</span><span>Rekap &amp; Ekspor</span>
+          </button>
+          <button data-tab="pegawai" class="nav-tab px-3.5 sm:px-5 py-2.5 text-xs sm:text-sm font-semibold rounded-t-xl whitespace-nowrap transition flex items-center gap-2 border-b-2">
+            <span>🪪</span><span>Pegawai &amp; Kartu ID</span>
+          </button>
+          <button data-tab="pengaturan" class="nav-tab px-3.5 sm:px-5 py-2.5 text-xs sm:text-sm font-semibold rounded-t-xl whitespace-nowrap transition flex items-center gap-2 border-b-2">
+            <span>⚙️</span><span>Pengaturan Admin</span>
+          </button>
+        </nav>
+      </div>
+    </header>
+
+    <!-- BANNER DATA SIMULASI -->
+    <div id="sim-banner" class="hidden bg-amber-50 border-b border-amber-200 text-amber-900">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-1.5 flex flex-wrap items-center justify-between gap-2 text-xs">
+        <div class="flex items-center gap-2">
+          <span class="px-1.5 py-0.5 rounded bg-amber-200 font-bold text-[10px]">SIMULASI</span>
+          <span>Terdapat catatan kehadiran simulasi untuk pratinjau laporan. Data asli tetap aman.</span>
+        </div>
+        <button id="btn-banner-reset-sim" class="font-semibold text-amber-800 underline hover:text-amber-950">
+          Hapus Data Simulasi
+        </button>
+      </div>
+    </div>
+
+    <!-- MAIN CONTENT -->
+    <main class="flex-1 max-w-7xl w-full mx-auto px-3 sm:px-6 lg:px-8 py-4 sm:py-6">
+      <div id="slot-tab-scan"></div>
+      <div id="slot-tab-rekap"></div>
+      <div id="slot-tab-pegawai"></div>
+      <div id="slot-tab-pengaturan"></div>
+    </main>
+
+    <footer class="bg-white border-t border-slate-200 py-3 mt-auto">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-1 text-[11px] text-slate-500">
+        <span>© <span id="footer-year">2026</span> <strong>SI-ABDES Ularan</strong> — Pemerintah Desa Ularan, Kec. Seririt, Kab. Buleleng</span>
+        <span>Penyimpanan Lokal (`siabdes_ularan_v1`) • Zona Waktu WITA (Asia/Makassar)</span>
+      </div>
+    </footer>
+  </div>
+
+  <!-- Slot Modal & Toast -->
+  <div id="slot-modals"></div>
+</body>
+</html>
